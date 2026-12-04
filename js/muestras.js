@@ -57,31 +57,56 @@ const MUESTRAS_DEF = [
 
 const MUESTRAS = MUESTRAS_DEF.map(d => {
   const mat = MATERIALES.find(m => m.id === d.mat);
-  return {
-    n: d.n,
-    mat,
-    vol: d.vol,
-    ancho: d.ancho,
-    masa: Math.round(mat.rho * d.vol * 10) / 10,   // lo que marca la balanza tarada (0,1 g)
-  };
+  return { n: d.n, num: d.n, mat, vol: d.vol, ancho: d.ancho, estrecha: d.ancho < 30 };
 });
 
-// Probetas disponibles. ancho: diámetro interior en px del lienzo. Las tres se
-// dibujan igual de altas, así que el ancho crece con la capacidad para que 1 mL
-// ocupe lo mismo en todas.
-//   div: valor de una división; medio: raya media; etiqueta: cada cuánto lleva número.
-//   caudal: mL por segundo que echa el frasco lavador.
+// Muestras de práctica del nivel guiado (P1 a P8, una por material). Son distintas de las
+// 30 numeradas, que solo salen en el nivel libre: así, ensayar en el nivel guiado no
+// descubre el material de ninguna muestra que el profesor vaya a evaluar.
+const MUESTRAS_PRACTICA = ['titanio', 'pvc', 'cobre', 'aluminio', 'plomo', 'magnesio', 'hierro', 'teflon'].map((id, i) => (
+  { n: 'P' + (i + 1), num: i + 1, mat: MATERIALES.find(m => m.id === id), estrecha: false, practica: true }
+));
+
+// Probetas disponibles, a escala (2 px por mm, como todo el banco).
+//   d: diámetro interior en mm; div: valor de una división; medio: raya media;
+//   etiqueta: cada cuánto lleva número; tol: tolerancia grabada en el vidrio;
+//   caudal: mL por segundo que echa el frasco lavador a chorro.
 const PROBETAS = {
-  50:  { cap: 50,  div: 1, medio: 5,  etiqueta: 10, ancho: 34, caudal: 6 },
-  100: { cap: 100, div: 1, medio: 5,  etiqueta: 10, ancho: 48, caudal: 10 },
-  250: { cap: 250, div: 2, medio: 10, etiqueta: 20, ancho: 76, caudal: 24 },
+  50:  { cap: 50,  div: 1, medio: 5,  etiqueta: 10, d: 20, tol: '0,5', caudal: 6 },
+  100: { cap: 100, div: 1, medio: 5,  etiqueta: 10, d: 27, tol: '1',   caudal: 10 },
+  250: { cap: 250, div: 2, medio: 10, etiqueta: 20, d: 40, tol: '2',   caudal: 22 },
 };
 
-// Generador pseudoaleatorio con semilla: cada muestra tiene siempre la misma forma.
-function aleatorioConSemilla(semilla) {
-  let s = semilla * 9301 + 49297;
-  return () => {
-    s = (s * 9301 + 49297) % 233280;
-    return s / 233280;
-  };
+// Cada muestra se reparte en tres trozos del mismo material (A, B y C). El material
+// es fijo; el volumen de cada trozo sale al azar cada vez que se empieza y su masa es ρ·V.
+//   · Trozo A (la práctica básica): con lecturas que la práctica da por buenas (± 0,5 mL
+//     cada una) y la densidad con dos cifras, el resultado lleva siempre al material
+//     correcto. Por eso hierro y cobre empiezan en 17,5 cm³ y el plomo, en 13 cm³.
+//   · B es más pequeño y C más grande, para que la gráfica m–V tenga recorrido.
+//   · Son alargados (≤ 20 mm de ancho) para que quepan en la probeta. Los de las
+//     muestras estrechas caben también en la de 50 mL.
+//   Dibujo: w ancho y h alto en px; el alto sale del volumen.
+function generarTrozos(def, azar) {
+  const rnd = azar || Math.random;
+  const entre = (a, b) => Math.round((a + rnd() * (b - a)) * 10) / 10;
+  const id = def.mat.id;
+  const minA = (id === 'hierro' || id === 'cobre') ? 17.5 : id === 'plomo' ? 13 : 11;
+  let rangos, anchos;
+  if (def.estrecha) {
+    rangos = [[minA, 13.5], [7, 9], [14.5, 16]];
+    anchos = [30, 27, 30];
+  } else {
+    rangos = [[minA, Math.max(minA + 2, 16)], [minA > 12 ? 10 : 7, minA > 12 ? 13 : 10], [21, 25]];
+    anchos = [38, 34, 38];
+  }
+  return ['A', 'B', 'C'].map((letra, i) => {
+    const vol = entre(rangos[i][0], rangos[i][1]);
+    const w = anchos[i];
+    return {
+      id: letra, vol, w,
+      h: Math.round(5.04 * vol * Math.pow(38 / w, 2)),
+      masa: Math.round(def.mat.rho * vol * 10) / 10,   // lo que marca la balanza tarada (0,1 g)
+      forma: (def.num + i) % 3,
+    };
+  });
 }
