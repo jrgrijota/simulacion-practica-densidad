@@ -291,6 +291,7 @@ window.I18N_EN = {
     "Trozo {id} en el plato de la balanza.": "Piece {id} on the balance pan.",
     "Ya hay un trozo dentro de la probeta.": "There is already a piece inside the cylinder.",
     "El trozo no cabe por la boca de esta probeta.": "The piece does not fit through the mouth of this cylinder.",
+    "El trozo no cabe por la boca de esta probeta. Elige una probeta más ancha.": "The piece does not fit through the mouth of this cylinder. Choose a wider cylinder.",
     "En seco no salpica, pero con agua sí: mete la muestra con la probeta inclinada.": "Dry, it does not splash, but with water it does: put the sample in with the cylinder tilted.",
     "Trozo {id} sobre el papel de filtro: se está secando.": "Piece {id} on the filter paper: it is drying.",
     "Las muestras solo se dejan en la bandeja, en el plato de la balanza o dentro de la probeta.": "Samples can only be left on the tray, on the balance pan or inside the cylinder.",

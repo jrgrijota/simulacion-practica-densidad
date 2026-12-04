@@ -291,6 +291,7 @@ window.I18N_EU = {
     "Trozo {id} en el plato de la balanza.": "{id} zatia balantzaren plateran.",
     "Ya hay un trozo dentro de la probeta.": "Jada badago zati bat probetaren barruan.",
     "El trozo no cabe por la boca de esta probeta.": "Zatia ez da probeta honen ahotik sartzen.",
+    "El trozo no cabe por la boca de esta probeta. Elige una probeta más ancha.": "Zatia ez da probeta honen ahotik sartzen. Aukeratu probeta zabalago bat.",
     "En seco no salpica, pero con agua sí: mete la muestra con la probeta inclinada.": "Lehorrean ez da ihes egiten, baina urarekin bai: sartu laginak probeta makurtuta.",
     "Trozo {id} sobre el papel de filtro: se está secando.": "{id} zatia iragazki-paperaren gainean: lehortzen ari da.",
     "Las muestras solo se dejan en la bandeja, en el plato de la balanza o dentro de la probeta.": "Laginak erretiluan, balantzaren plateran edo probetaren barruan baino ezin dira utzi.",

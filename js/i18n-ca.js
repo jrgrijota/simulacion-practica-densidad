@@ -291,6 +291,7 @@ window.I18N_CA = {
     "Trozo {id} en el plato de la balanza.": "Tros {id} al plat de la balança.",
     "Ya hay un trozo dentro de la probeta.": "Ja hi ha un tros dins de la proveta.",
     "El trozo no cabe por la boca de esta probeta.": "El tros no cap per la boca d'aquesta proveta.",
+    "El trozo no cabe por la boca de esta probeta. Elige una probeta más ancha.": "El tros no cap per la boca d'aquesta proveta. Tria una proveta més ampla.",
     "En seco no salpica, pero con agua sí: mete la muestra con la probeta inclinada.": "En sec no esquitxa, però amb aigua sí: posa la mostra amb la proveta inclinada.",
     "Trozo {id} sobre el papel de filtro: se está secando.": "Tros {id} sobre el paper de filtre: s'està assecant.",
     "Las muestras solo se dejan en la bandeja, en el plato de la balanza o dentro de la probeta.": "Les mostres només es deixen a la safata, al plat de la balança o dins de la proveta.",

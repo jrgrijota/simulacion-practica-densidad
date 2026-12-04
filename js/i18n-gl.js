@@ -291,6 +291,7 @@ window.I18N_GL = {
     "Trozo {id} en el plato de la balanza.": "Anaco {id} no prato da balanza.",
     "Ya hay un trozo dentro de la probeta.": "Xa hai un anaco dentro da probeta.",
     "El trozo no cabe por la boca de esta probeta.": "O anaco non cabe pola boca desta probeta.",
+    "El trozo no cabe por la boca de esta probeta. Elige una probeta más ancha.": "O anaco non cabe pola boca desta probeta. Elige una probeta más ancha.",
     "En seco no salpica, pero con agua sí: mete la muestra con la probeta inclinada.": "En seco non salpica, pero con auga si: mete a mostra coa probeta inclinada.",
     "Trozo {id} sobre el papel de filtro: se está secando.": "Anaco {id} sobre o papel de filtro: está a secar.",
     "Las muestras solo se dejan en la bandeja, en el plato de la balanza o dentro de la probeta.": "As mostras só se deixan na bandexa, no prato da balanza ou dentro da probeta.",
