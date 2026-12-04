@@ -558,6 +558,21 @@ function sitioBandeja(i) {
     if (n === 2) return i === 0 ? { x: BANDEJA_X - 32, tumbado: false } : { x: BANDEJA_X + 32, tumbado: false };
     return { x: BANDEJA_X + (i - 1) * 46, tumbado: false };
 }
+// Giro del trozo según dónde descansa: tumbado (90°) o de pie (0°). Es siempre el
+// mismo trozo, con la misma forma: al cogerlo se ve cómo gira, no cambia de forma.
+function giroDe(tr, lugar) {
+    if (lugar === 'bandeja') return sitioBandeja(E.trozos.indexOf(tr)).tumbado ? 90 : 0;
+    if (lugar === 'balanza') return tr.h > 74 ? 90 : 0;
+    return 0;
+}
+// Dibuja el trozo apoyado en (x, y) con su giro actual; devuelve la caja que ocupa.
+function trozoGirado(g, x, y, tr, gotas) {
+    const a = (tr.giro || 0) * Math.PI / 180, c = Math.abs(Math.cos(a)), sn = Math.abs(Math.sin(a));
+    const ancho = tr.w * c + tr.h * sn, alto = tr.h * c + tr.w * sn;
+    const gg = el('g', { transform: `translate(${x} ${y - alto / 2}) rotate(${tr.giro || 0})` }, g);
+    trozo(gg, 0, tr.h / 2, tr.w, tr.h, { forma: tr.forma, borde: true, gotas });
+    return [x - ancho / 2, y - alto, ancho, alto];
+}
 function renderPiezas() {
     E.trozos.forEach((tr, i) => {
         let g = grupoTrozo[i];
@@ -570,26 +585,24 @@ function renderPiezas() {
         const varios = E.trozos.length > 1;
         const gotas = Math.ceil(tr.mojada * 4);
         let caja;   // zona para el dedo y recuadro de foco
+        if (tr.giro == null) tr.giro = giroDe(tr, tr.lugar);
         if (tr.lugar === 'bandeja') {
             const s = sitioBandeja(i), y = APOYO - 16;
-            if (s.tumbado) { trozo(g, s.x, y, tr.h, tr.w, { forma: tr.forma, borde: true, gotas }); caja = [s.x - tr.h / 2, y - tr.w, tr.h, tr.w]; }
-            else { trozo(g, s.x, y, tr.w, tr.h, { forma: tr.forma, borde: true, gotas }); caja = [s.x - tr.w / 2, y - tr.h, tr.w, tr.h]; }
-            if (varios) etiquetaTrozo(g, s.x, y - (s.tumbado ? tr.w : tr.h) - 16, tr.id);
+            caja = trozoGirado(g, s.x, y, tr, gotas);
+            if (varios) etiquetaTrozo(g, s.x, caja[1] - 16, tr.id);
         } else if (tr.lugar === 'balanza') {
-            const x = BAL.cx + 2, y = BAL.platoY - 1.5, tumbado = tr.h > 74;
-            const ancho = tumbado ? tr.h : tr.w, alto = tumbado ? tr.w : tr.h;
+            const x = BAL.cx + 2, y = BAL.platoY - 1.5;
+            const ancho = tr.giro > 45 ? tr.h : tr.w;
             el('ellipse', { cx: x, cy: BAL.platoY, rx: ancho / 2 + 4, ry: 2.4, fill: '#141c23', opacity: .4, filter: 'url(#fS2)' }, g);
-            trozo(g, x, y, ancho, alto, { forma: tr.forma, borde: true, gotas });
-            caja = [x - ancho / 2, y - alto, ancho, alto];
-            if (varios) etiquetaTrozo(g, x + ancho / 2 + 16, y - alto / 2, tr.id);
+            caja = trozoGirado(g, x, y, tr, gotas);
+            if (varios) etiquetaTrozo(g, x + caja[2] / 2 + 16, y - caja[3] / 2, tr.id);
         } else if (tr.lugar === 'probeta') {
             // El dibujo va dentro de la probeta (renderInterior); aquí, solo la zona para cogerlo
             g.setAttribute('transform', E.tilt ? `rotate(${-E.tilt} ${PX - G.pie} ${APOYO})` : '');
             caja = [PX - G.rIn, tr.py - tr.h, 2 * G.rIn, tr.h];
         } else {   // en la mano o moviéndose
             const gm = el('g', { filter: 'url(#fMano)' }, g);
-            trozo(gm, tr.x, tr.y, tr.w, tr.h, { forma: tr.forma, borde: true, gotas });
-            caja = [tr.x - tr.w / 2, tr.y - tr.h, tr.w, tr.h];
+            caja = trozoGirado(gm, tr.x, tr.y, tr, gotas);
         }
         const m = 7;
         el('rect', { x: caja[0] - m, y: caja[1] - m, width: caja[2] + 2 * m, height: caja[3] + 2 * m, fill: 'transparent' }, g);

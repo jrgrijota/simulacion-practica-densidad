@@ -391,7 +391,7 @@ function llevar(tr, destino) {
     if (tr.lugar !== 'mano') coger(tr);
     const a = anclaje(tr, destino);
     tr.lugar = 'anim';
-    tr.mov = { x0: tr.x, y0: tr.y, x1: a.x, y1: a.y, t: 0, dur: REDUCIDO ? 0.01 : 0.7, destino };
+    tr.mov = { x0: tr.x, y0: tr.y, x1: a.x, y1: a.y, t: 0, dur: REDUCIDO ? 0.01 : 0.7, destino, g0: tr.giro || 0, g1: giroDe(tr, destino) };
 }
 function avanzarTrozos(dt) {
     E.trozos.forEach(tr => {
@@ -401,6 +401,7 @@ function avanzarTrozos(dt) {
             const alto = Math.min(m.y0, m.y1) - 40;
             tr.x = m.x0 + (m.x1 - m.x0) * e;
             tr.y = s < .5 ? m.y0 + (alto - m.y0) * (1 - Math.pow(1 - 2 * s, 2)) : alto + (m.y1 - alto) * Math.pow(2 * s - 1, 2);
+            tr.giro = m.g0 + (m.g1 - m.g0) * e;
             sucio.piezas = true;
             if (s >= 1) { tr.mov = null; llegar(tr, m.destino); }
         } else if (tr.lugar === 'probeta' && tr.mov) {
@@ -419,6 +420,12 @@ function avanzarTrozos(dt) {
             if (E.agua > 0.5 && antes < ySup && tr.py >= ySup) alTocarAgua(tr, m.tipo);
             sucio.interior = sucio.piezas = true;
         }
+        // En la mano se pone de pie; al dejarlo, se tumba si le toca
+        if (tr.lugar !== 'anim' && tr.lugar !== 'probeta') {
+            const obj = giroDe(tr, tr.lugar), paso = (REDUCIDO ? 9000 : 420) * dt;
+            if (tr.giro == null) tr.giro = obj;
+            if (tr.giro !== obj) { tr.giro = Math.abs(obj - tr.giro) <= paso ? obj : tr.giro + Math.sign(obj - tr.giro) * paso; sucio.piezas = true; }
+        } else if (tr.lugar === 'probeta') tr.giro = 0;
         // secado sobre el papel de filtro
         if (tr.mojada > 0 && tr.lugar === 'bandeja') {
             const g0 = Math.ceil(tr.mojada * 4);
