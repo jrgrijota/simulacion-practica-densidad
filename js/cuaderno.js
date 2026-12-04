@@ -129,7 +129,7 @@ function comprobar(id) {
     const hecho = () => { renderCuaderno(true); const t = h.tec[id]; if (t) anunciar((t.tipo === 'bien' ? '' : T('Revisa:') + ' ') + t.msg); };
 
     if (!e) { revisa(T('Escribe el número que has leído, por ejemplo {ej}.', { ej: i18n.num(12.5, 1) })); return hecho(); }
-    if (e.unidad && !UNIDADES[id].includes(e.unidad)) { revisa(T('Revisa la unidad: ' + NOMBRE_UNIDAD[id] + '.')); return hecho(); }
+    if (e.unidad && !UNIDADES[id].includes(e.unidad)) { revisa(T('Revisa la unidad: {u}.', { u: T(NOMBRE_UNIDAD[id]) })); return hecho(); }
     h.val[id] = e.x;
     const d = G.p.div;
 
