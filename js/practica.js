@@ -54,17 +54,19 @@ function rotuloTrozo(tr) {
 function leerParametros() {
     const p = new URLSearchParams(location.search);
     if (p.get('nivel') === 'libre') E.nivel = 'libre';
-    else if (p.get('nivel') !== 'guiada' && /^\d+$/.test(p.get('muestra') || '') && +p.get('muestra') > MUESTRAS_PRACTICA.length) E.nivel = 'libre';   // enlaces antiguos con muestra numerada
+    else if (!p.get('nivel') && /^\d+$/.test(p.get('muestra') || '')) E.nivel = 'libre';   // enlaces antiguos con muestra numerada
     if (/^bach/i.test(p.get('curso') || '')) E.curso = 'bach';
-    E.def = buscarMuestra(p.get('muestra')) || alAzar();
-    E.fijo = p.get('fijo') === '1';
+    const pedida = buscarMuestra(p.get('muestra'));
+    E.def = pedida || alAzar();
+    E.fijo = p.get('fijo') === '1' && !!pedida;   // sin muestra válida no se fija nada
     const c = parseInt(p.get('probeta'), 10);
     if (PROBETAS[c] && E.nivel === 'libre') E.cap = c;
     const tz = parseInt(p.get('trozos'), 10);
     if (tz >= 1 && tz <= 3) E.maxTrozos = tz;
     let tema = p.get('tema');
-    if (!PALETAS[tema]) { try { tema = localStorage.getItem(CLAVE_TEMA); } catch (e) { tema = null; } }
-    if (PALETAS[tema]) E.tema = tema;
+    const valido = t => ['claro', 'oscuro', 'contraste'].includes(t);
+    if (!valido(tema)) { try { tema = localStorage.getItem(CLAVE_TEMA); } catch (e) { tema = null; } }
+    if (valido(tema)) E.tema = tema;
 }
 // Guiada usa muestras de práctica; Libre, las 30 numeradas de la clave del profesor
 const listaMuestras = () => E.nivel === 'guiada' ? MUESTRAS_PRACTICA : MUESTRAS;
@@ -459,7 +461,7 @@ function alTocarAgua(tr, tipo) {
 
 function llegar(tr, destino) {
     const origen = tr.origen || 'bandeja';
-    const volver = (texto) => { if (texto) aviso(texto); tr.lugar = 'mano'; llevar(tr, origen === destino ? 'bandeja' : origen); };
+    const volver = (texto) => { if (texto) aviso(texto); tr.lugar = 'mano'; llevar(tr, origen === destino || origen === 'probeta' ? 'bandeja' : origen); };
     if (destino === 'balanza') {
         E.foco = 'balanza';
         const otro = trozoEn('balanza');
@@ -471,7 +473,7 @@ function llegar(tr, destino) {
         E.foco = 'probeta';
         const otro = trozoEn('probeta');
         if (otro && otro !== tr) return volver(i18n.t('Ya hay un trozo dentro de la probeta.'));
-        if (!cabe(tr)) return volver(i18n.t('El trozo no cabe por la boca de esta probeta.'));
+        if (!cabe(tr)) return volver(i18n.t('El trozo no cabe por la boca de esta probeta. Elige una probeta más ancha.'));
         if (E.frasco.vertiendo) return volver('');
         const inclinada = E.tilt > INCLINACION * .6;
         tr.lugar = 'probeta';
@@ -503,7 +505,7 @@ function soltar(tr) {
     else if (Math.abs(cx - BANDEJA_X) < 95 && tr.y > APOYO - 190) destino = 'bandeja';
     if (!destino) {
         aviso(i18n.t('Las muestras solo se dejan en la bandeja, en el plato de la balanza o dentro de la probeta.'));
-        llevar(tr, tr.origen || 'bandeja');
+        llevar(tr, tr.origen && tr.origen !== 'probeta' ? tr.origen : 'bandeja');
         return;
     }
     if (destino === 'probeta') { const a = anclaje(tr, 'probeta'); tr.x = a.x; tr.y = a.y; }
@@ -537,7 +539,7 @@ function mostrarError(tipo) {
     document.getElementById('error-texto').textContent = i18n.t(e.texto);
     document.getElementById('error-lab').hidden = false;
     E.bloqueado = true;
-    arrastre = null;
+    soltarArrastre();
     document.getElementById('app').inert = true;
     document.getElementById('error-reiniciar').focus();
 }
@@ -559,7 +561,7 @@ function repetirVolumen() {
     cuadernoRepetirVolumen();
     actualizarMandos();
     sucio.todo = true;
-    const b = document.querySelector('[data-accion="vaciar"]');
+    const b = [...document.querySelectorAll('[data-accion="vaciar"]')].find(n => n.offsetParent !== null);
     if (b) b.focus();
     anunciar(i18n.t('Probeta vacía. El trozo se seca en el papel de filtro.'));
 }
@@ -632,9 +634,11 @@ function tic(t) {
     }
     if (E.error && !E.bloqueado && ahora - E.error.t > 1100) mostrarError(E.error.tipo);
 
-    cuadernoVigilar();
-    const paso = pasoActual();
-    if (paso !== pasoAnterior) { pasoAnterior = paso; actualizarInterfaz(); }
+    try {   // un fallo en el cuaderno no debe parar el banco
+        cuadernoVigilar();
+        const paso = pasoActual();
+        if (paso !== pasoAnterior) { pasoAnterior = paso; actualizarInterfaz(); }
+    } catch (err) { console.error(err); }
 
     if (sucio.todo) { sucio.pantalla = sucio.interior = sucio.vista = sucio.fx = sucio.piezas = sucio.frasco = true; sucio.todo = false; }
     if (sucio.pantalla) { renderPantalla(); sucio.pantalla = false; }
@@ -648,14 +652,21 @@ function tic(t) {
 }
 
 // ── Ratón, dedo y teclado ──────────────────────────────────
-let arrastre = null;   // { que: 'trozo' | 'frasco' | 'ojo', ... }
+let arrastre = null;
+// Corta cualquier arrastre en curso (al saltar un error): el frasco vuelve a su sitio y el trozo, a la bandeja
+function soltarArrastre() {
+    const a = arrastre; arrastre = null;
+    if (typeof svg !== 'undefined' && svg) svg.querySelectorAll('.cogido').forEach(n => n.classList.remove('cogido'));
+    Object.assign(E.frasco, { arrastra: false, ir: false, porVerter: 0 });
+    if (a && a.que === 'trozo' && a.tr.lugar === 'mano') llevar(a.tr, 'bandeja');
+}   // { que: 'trozo' | 'frasco' | 'ojo', ... }
 function puntoBanco(e) {
     const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
     return p.matrixTransform(svg.getScreenCTM().inverse());
 }
 function prepararPuntero() {
     svg.addEventListener('pointerdown', e => {
-        if (E.bloqueado || e.button > 0) return;
+        if (E.bloqueado || e.button > 0 || arrastre) return;
         const q = puntoBanco(e);
         const gt = e.target.closest('[data-trozo]');
         if (gt) {
@@ -867,8 +878,8 @@ function ajustar() {
         app.style.height = ''; app.style.transform = '';
         const bw = banco.clientWidth;
         if (modo === 'movil') {
-            // El banco se ve por partes (718 de sus 946 unidades de ancho) para que la letra no encoja tanto
-            const s = bw / 718, x0 = E.estacion === 'probeta' ? 228 : 0;
+            // El banco se ve por partes (740 de sus 946 unidades de ancho) para que la letra no encoja tanto
+            const s = bw / 740, x0 = E.estacion === 'probeta' ? 206 : 0;
             esc.style.transform = `scale(${s}) translate(${-x0}px, -30px)`;
             banco.style.height = (552 * s) + 'px';
         } else {

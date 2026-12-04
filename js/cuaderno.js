@@ -149,7 +149,7 @@ function comprobar(id) {
     } else if (id === 'v0' || id === 'v1') {
         const dentro = trozoEn('probeta'), real = nivelReal();
         const aparente = lecturaAparente(), contacto = real + RISE / G.ml;
-        const cerca = v => Math.abs(e.x - v) <= d / 2 + 0.011;
+        const cerca = v => lecturasValidas(v).some(x => Math.abs(e.x - x) < 0.001);
         if (E.tilt > 0.5 || E.tiltObj) revisa(T('Pon la probeta vertical para leer el volumen.'));
         else if (E.frasco.vertiendo || Math.abs(E.nivelVis - real) > 0.05) revisa(T('Espera a que el agua se quede quieta.'));
         else if (real < 0.5) revisa(T('La probeta está vacía: echa agua con el frasco lavador.'));
@@ -280,6 +280,8 @@ function pintarCuaderno(mantenerFoco) {
     const paso = pasoActual(), h = hoja(), tr = E.trozos[E.tz];
     const csv = `<button type="button" class="bot" id="btn-csv">⤓ ${i18n.t('Exportar CSV')}</button>`;
 
+    // Al pasar a Bachillerato con la hoja terminada en ESO, falta Δρ: se vuelve a la hoja
+    if (CU.vista === 'resumen' && (!hojaCompleta(h) || !resultado().hechas.length)) { CU.vista = 'hoja'; CU.guionAbierto = true; }
     if (CU.vista === 'resumen') {
         const R = resultado(), bach = E.curso === 'bach', n = R.hechas.length;
         nota.textContent = (n === 1 ? i18n.t('Un trozo') : i18n.t('{n} trozos', { n })) + ' · 1 mL = 1 cm³';
@@ -359,7 +361,7 @@ function exportarCSV() {
     const sep = i18n.lang === 'en' ? ',' : ';';
     const filas = [[i18n.t('Muestra'), i18n.t('Curso'), i18n.t('Nivel'), i18n.t('Trozo'), 'm (g)', 'V0 (mL)', 'V1 (mL)', 'V (cm3)', i18n.t('densidad') + ' (g/cm3)', i18n.t('Material')]];
     CU.hojas.forEach((h, i) => {
-        const v = k => h.ok[k] ? String(h.txt[k]).replace(/[^\d.,-]/g, '') : '';
+        const v = k => { if (!h.ok[k]) return ''; const m = String(h.txt[k]).match(/-?\d+(?:[.,]\d+)?/); return m ? m[0] : ''; };
         filas.push([E.def.n, E.curso === 'bach' ? i18n.t('Bachillerato') : 'ESO', i18n.t('Guiada'), E.trozos[i] ? E.trozos[i].id : '', v('m'), v('v0'), v('v1'), v('v'), v('rho'), CU.materialOk ? i18n.t(E.def.mat.nombre) : '']);
     });
     const texto = '﻿' + filas.map(f => f.map(c => `"${String(c).replace(/"/g, '""')}"`).join(sep)).join('\r\n');
