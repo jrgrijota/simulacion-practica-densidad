@@ -13,249 +13,168 @@
     <script src="js/i18n-eu.js"></script>
     <script src="js/i18n-gl.js"></script>
     <script src="js/i18n.js"></script>
-    <script src="js/vendor/p5.min.js"></script>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/practica.css">
+    <link rel="stylesheet" href="css/laboratorio.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="js/estadisticas.js" data-sim="sim-practica-densidad"></script>
-    <script src="js/sello.js" data-contenedor="main.simulation-panel" data-esquina="bl"></script>
 </head>
-<body class="nivel-guiada">
-    <div class="app-container">
+<body class="nivel-guiada curso-eso" data-tema="claro">
+<div class="marco">
+<div class="app" id="app">
 
-        <!-- ── PANEL DE CONTROL ──────────────────────────────────── -->
-        <aside class="control-panel">
+    <header class="cabecera">
+        <a class="sello" id="sello" href="https://simulaciencia.es/" target="_blank" rel="noopener" title="Más simulaciones en simulaciencia.es">
+            <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="5" fill="#00a6d6"/></svg><span>simulaciencia.es</span>
+        </a>
+        <h1>Densidad de un sólido</h1>
+        <span class="etiq">Práctica</span>
+        <div class="carril" role="group" aria-label="Nivel">
+            <button type="button" id="nivel-guiada" aria-pressed="true" title="Paso a paso, con cuaderno que comprueba">Guiada</button>
+            <button type="button" id="nivel-libre" aria-pressed="false" title="Con guion en papel: la práctica no comprueba nada">Libre</button>
+        </div>
+        <div class="carril" role="group" aria-label="Curso">
+            <button type="button" id="curso-eso" aria-pressed="true">ESO</button>
+            <button type="button" id="curso-bach" aria-pressed="false">Bachillerato</button>
+        </div>
+        <label class="sr-only" for="select-muestra">Muestra desconocida</label>
+        <select id="select-muestra" class="sel"></select>
+        <div class="esp"></div>
+        <button type="button" class="ico" id="btn-reiniciar" title="Empezar de nuevo" aria-label="Empezar de nuevo">↺</button>
+        <button type="button" class="ico" id="btn-ajustes" title="Ajustes" aria-label="Ajustes" aria-expanded="false" aria-controls="menu-ajustes">⚙</button>
+        <button type="button" class="ico" id="btn-pantalla" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
 
-            <header>
-                <div class="header-top">
-                    <svg class="header-icon-svg" width="42" height="42" viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <!-- Probeta con agua y una muestra sumergida -->
-                        <rect x="12.5" y="20" width="13" height="16" fill="#3a8ad8" opacity="0.45"/>
-                        <path d="M12.5 20 Q19 22.5 25.5 20" stroke="#7fb8ff" stroke-width="1.3" fill="none"/>
-                        <polygon points="15.5,34 16.5,28.5 20,27 23,28.5 23.5,33 20,35" fill="#b8bfcc" stroke="#6f7684" stroke-width="0.9"/>
-                        <path d="M12 4 V36 a2 2 0 0 0 2 2 H24 a2 2 0 0 0 2 -2 V4" stroke="#c8d4e6" stroke-width="1.8" fill="none"/>
-                        <path d="M9 4 H29" stroke="#c8d4e6" stroke-width="1.8"/>
-                        <path d="M12 10 H17 M12 15 H15 M12 20 H17 M12 25 H15 M12 30 H17" stroke="#c8d4e6" stroke-width="1.1"/>
-                        <!-- Plato de balanza -->
-                        <rect x="29" y="35" width="11" height="4" rx="1" fill="#00c8ff" opacity="0.8"/>
-                    </svg>
-                    <h1>Densidad de un sólido</h1>
+        <div id="menu-ajustes" class="menu" hidden>
+            <p class="menu-titulo">Tema visual</p>
+            <div class="menu-temas" role="group" aria-label="Tema visual">
+                <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+                <button type="button" data-tema="oscuro" aria-pressed="false">Oscuro</button>
+                <button type="button" data-tema="contraste" aria-pressed="false">Alto contraste</button>
+            </div>
+            <hr>
+            <button type="button" class="menu-op" id="btn-azar">Otra muestra al azar</button>
+            <button type="button" class="menu-op" id="btn-describir">Describir la escala</button>
+            <button type="button" class="menu-op" id="btn-enlace">Copiar enlace para clase</button>
+            <p class="menu-nota" id="nota-enlace">El enlace abre la práctica con este nivel, este curso y esta muestra, y no deja cambiarlos.</p>
+        </div>
+    </header>
+
+    <main class="cuerpo">
+
+        <!-- ── BANCO DE LABORATORIO ─────────────────────────────── -->
+        <section class="banco" id="banco" aria-label="Banco de laboratorio">
+            <div class="escenario" id="escenario">
+                <div id="lienzo"></div>
+                <div class="mandos" id="mandos-probeta" role="group" aria-label="Probeta">
+                    <button type="button" class="bot" data-accion="inclinar" aria-pressed="false">Inclinar</button>
+                    <button type="button" class="bot" data-accion="golpecitos">Dar golpecitos</button>
+                    <button type="button" class="bot" data-accion="vaciar">Vaciar</button>
                 </div>
-                <p class="subtitle">Práctica de laboratorio</p>
-                <details class="header-details">
-                    <summary>¿De qué va esta práctica?</summary>
-                    <div class="header-details-body">
-                        <p class="section-note" data-i18n="intro-objetivo">
-                            Tienes una <strong>muestra desconocida</strong>. Para saber de qué material es,
-                            mide su <strong>masa</strong> con la balanza y su <strong>volumen</strong> por inmersión
-                            en una probeta. Con las dos medidas calcula la <strong>densidad</strong> y búscala en la tabla.
-                        </p>
-                        <p class="section-note" data-i18n="intro-inmersion">
-                            Al sumergir la muestra, el agua sube. Lo que sube es el volumen de la muestra:
-                            <i>V</i> = <i>V</i><sub>final</sub> − <i>V</i><sub>inicial</sub>.
-                        </p>
+                <div class="mandos" id="mandos-frasco" role="group" aria-label="Frasco lavador">
+                    <div class="seg">
+                        <button type="button" data-accion="chorro" aria-pressed="false">Chorro</button>
+                        <button type="button" data-accion="gotas" aria-pressed="true">Gotas</button>
                     </div>
-                </details>
-            </header>
+                </div>
+            </div>
+            <div id="chip" class="estado" hidden></div>
+        </section>
 
-            <hr class="divider">
+        <!-- En el móvil: se elige qué parte del banco se ve y los mandos van aquí, con letra grande -->
+        <div class="tactil" id="tactil">
+            <div class="seg estaciones" role="group" aria-label="Parte del banco">
+                <button type="button" data-estacion="balanza" aria-pressed="true">◀ Balanza</button>
+                <button type="button" data-estacion="probeta" aria-pressed="false">Probeta ▶</button>
+            </div>
+            <div class="tactil-fila est-balanza">
+                <button type="button" class="bot" data-accion="on">Balanza: ON</button>
+                <button type="button" class="bot" data-accion="tara">Balanza: TARA</button>
+            </div>
+            <div class="tactil-fila est-probeta">
+                <button type="button" class="bot" data-accion="inclinar" aria-pressed="false">Inclinar</button>
+                <button type="button" class="bot" data-accion="golpecitos">Golpecitos</button>
+                <button type="button" class="bot" data-accion="vaciar">Vaciar</button>
+                <div class="seg">
+                    <button type="button" data-accion="chorro" aria-pressed="false">Chorro</button>
+                    <button type="button" data-accion="gotas" aria-pressed="true">Gotas</button>
+                </div>
+                <button type="button" class="bot" data-accion="echar">Echar agua</button>
+            </div>
+        </div>
 
-            <!-- NIVEL -->
-            <div class="mode-switch" role="tablist" aria-label="Nivel">
-                <button id="nivel-guiada" type="button" class="mode-btn active" role="tab" aria-selected="true">
-                    Guiada
-                    <span class="mode-sub">paso a paso</span>
-                </button>
-                <button id="nivel-libre" type="button" class="mode-btn" role="tab" aria-selected="false">
-                    Libre
-                    <span class="mode-sub">con guión en papel</span>
-                </button>
+        <!-- ── GUION Y CUADERNO ─────────────────────────────────── -->
+        <div class="col" id="col">
+            <div class="pestanas" role="tablist" aria-label="Guion y cuaderno">
+                <button type="button" role="tab" id="tab-guion" aria-selected="true" aria-controls="guion">Guion</button>
+                <button type="button" role="tab" id="tab-cuaderno" aria-selected="false" aria-controls="cuaderno">Cuaderno</button>
             </div>
 
-            <hr class="divider">
-
-            <!-- MUESTRA Y PROBETA -->
-            <section class="control-group">
-                <h2>Material de la práctica</h2>
-                <div class="input-wrapper">
-                    <label for="select-muestra">Muestra desconocida</label>
-                    <div class="fila-muestra">
-                        <select id="select-muestra" class="custom-select"></select>
-                        <button id="btn-azar" type="button" class="boton-panel boton-icono"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>Otra al azar</button>
-                    </div>
+            <!-- Nivel guiado -->
+            <section class="hoja solo-guiada" id="guion" aria-labelledby="guion-titulo">
+                <button type="button" class="cab cab-boton" id="guion-cab" aria-expanded="true" aria-controls="guion-cuerpo">
+                    <h2 id="guion-titulo">Guion de la práctica</h2>
+                    <span class="nota" id="guion-paso"></span>
+                </button>
+                <div id="guion-cuerpo">
+                    <p class="obj" data-i18n="obj-guion"><b>Objetivo:</b> averiguar de qué material es la muestra.</p>
+                    <ol class="proc" id="lista-pasos"></ol>
                 </div>
-                <div class="input-wrapper only-libre">
+            </section>
+
+            <section class="hoja solo-guiada cuaderno" id="cuaderno" aria-labelledby="cuaderno-titulo">
+                <div class="cab">
+                    <h2 id="cuaderno-titulo">Cuaderno</h2>
+                    <span class="nota" id="cuaderno-nota">Tú escribes; el técnico revisa</span>
+                </div>
+                <div id="cuaderno-cuerpo" class="cuaderno-cuerpo"></div>
+                <div class="pie" id="cuaderno-pie"></div>
+            </section>
+
+            <!-- Nivel libre -->
+            <section class="hoja solo-libre" id="libre" aria-labelledby="libre-titulo">
+                <div class="cab"><h2 id="libre-titulo">Tu guion</h2><span class="nota">En papel</span></div>
+                <p class="texto-libre" data-i18n="nota-libre-2">
+                    Sigue el guion en papel. Apunta en él el <b>número de la muestra</b>, lo que marque
+                    la balanza y lo que leas en la probeta, y haz los cálculos en la hoja. En este nivel la
+                    práctica no comprueba nada.
+                </p>
+                <div class="campo-libre">
                     <label for="select-probeta">Probeta</label>
-                    <select id="select-probeta" class="custom-select">
-                        <option value="50">Probeta de 50 mL (división de 1 mL)</option>
-                        <option value="100" selected>Probeta de 100 mL (división de 1 mL)</option>
-                        <option value="250">Probeta de 250 mL (división de 2 mL)</option>
+                    <select id="select-probeta" class="sel">
+                        <option value="50">50 mL (división de 1 mL)</option>
+                        <option value="100" selected>100 mL (división de 1 mL)</option>
+                        <option value="250">250 mL (división de 2 mL)</option>
                     </select>
                 </div>
-                <p class="field-hint only-guiada">Balanza electrónica de 0,1 g y probeta de 100 mL con divisiones de 1 mL.</p>
-                <p class="field-hint">Arrastra la muestra, el frasco lavador y la lupa con el ratón o con el dedo. Los botones ON y TARA están en la balanza, y VACIAR, en el pie de la probeta. Las muestras están pintadas para que el color no delate el material.</p>
-            </section>
-
-            <hr class="divider">
-
-            <!-- ═══ NIVEL GUIADO ═══ -->
-            <section class="control-group only-guiada">
-                <h2>Pasos de la práctica</h2>
-                <ol id="lista-pasos" class="lista-pasos"></ol>
-            </section>
-
-            <hr class="divider only-guiada">
-
-            <section class="control-group only-guiada">
-                <h2>Cuaderno de laboratorio</h2>
-                <div class="cuaderno">
-                    <label for="dato-m">Masa <span class="label-hint">(<i>m</i>)</span></label>
-                    <input id="dato-m" class="dato" type="text" inputmode="decimal" autocomplete="off" data-paso="2">
-                    <span class="unidad">g</span>
-                    <span class="marca" id="marca-m" aria-hidden="true"></span>
-
-                    <label for="dato-vi">Volumen inicial <span class="label-hint">(<i>V</i><sub>i</sub>)</span></label>
-                    <input id="dato-vi" class="dato" type="text" inputmode="decimal" autocomplete="off" data-paso="4">
-                    <span class="unidad">mL</span>
-                    <span class="marca" id="marca-vi" aria-hidden="true"></span>
-
-                    <label for="dato-vf">Volumen final <span class="label-hint">(<i>V</i><sub>f</sub>)</span></label>
-                    <input id="dato-vf" class="dato" type="text" inputmode="decimal" autocomplete="off" data-paso="6">
-                    <span class="unidad">mL</span>
-                    <span class="marca" id="marca-vf" aria-hidden="true"></span>
-
-                    <hr class="cuaderno-sep">
-
-                    <label for="dato-v">Volumen de la muestra <span class="label-hint">(<i>V</i> = <i>V</i><sub>f</sub> − <i>V</i><sub>i</sub>)</span></label>
-                    <input id="dato-v" class="dato" type="text" inputmode="decimal" autocomplete="off" data-paso="7">
-                    <span class="unidad">cm³</span>
-                    <span class="marca" id="marca-v" aria-hidden="true"></span>
-
-                    <label for="dato-rho">Densidad <span class="label-hint">(<i>ρ</i> = <i>m</i> / <i>V</i>)</span></label>
-                    <input id="dato-rho" class="dato" type="text" inputmode="decimal" autocomplete="off" data-paso="7">
-                    <span class="unidad">g/cm³</span>
-                    <span class="marca" id="marca-rho" aria-hidden="true"></span>
+                <div class="campo-libre">
+                    <button type="button" class="bot" id="btn-otro-trozo">Sacar otro trozo</button>
+                    <span class="nota" id="nota-trozos"></span>
                 </div>
-                <p id="aviso-cuaderno" class="aviso-cuaderno" aria-live="polite">Escribe lo que leas en los instrumentos y pulsa Intro. 1 mL = 1 cm³.</p>
+                <p class="texto-libre nota" data-i18n="nota-trozos-libre">Todos los trozos son del mismo material. Con varios puedes dibujar la gráfica <i>m</i>–<i>V</i>.</p>
             </section>
+        </div>
+    </main>
+</div>
+</div>
 
-            <hr class="divider only-guiada">
-
-            <section class="control-group only-guiada">
-                <h2>Tabla de densidades</h2>
-                <p class="field-hint">Cuando tengas tu densidad, elige el material que más se le acerca.</p>
-                <div class="tabla-densidades" id="tabla-densidades" role="radiogroup" aria-label="Tabla de densidades"></div>
-                <div id="resultado" class="resultado" aria-live="polite" hidden></div>
-            </section>
-
-            <!-- ═══ NIVEL LIBRE ═══ -->
-            <section class="control-group only-libre">
-                <h2>Tu guión</h2>
-                <p class="nota-libre" data-i18n="nota-libre">
-                    Sigue el guión en papel. Apunta en él el <strong>número de la muestra</strong>, lo que marque
-                    la balanza y lo que leas en la probeta, y haz los cálculos en la hoja. En este nivel la
-                    simulación no comprueba nada.
-                </p>
-            </section>
-
-            <hr class="divider">
-
-            <section class="control-group">
-                <h2>Instrumentos</h2>
-                <div class="fila-botones">
-                    <button id="btn-vaciar" type="button" class="boton-panel">Vaciar la probeta</button>
-                    <button id="btn-describir" type="button" class="boton-panel">Describir la escala</button>
-                    <button id="btn-reiniciar" type="button" class="boton-panel">↺ Empezar de nuevo</button>
-                </div>
-                <p class="field-hint">«Describir la escala» dice entre qué rayas está el agua, para quien no pueda ver la lupa. Con el teclado, el tabulador lleva a los botones de los instrumentos y las flechas mueven la lupa.</p>
-            </section>
-
-            <details class="custom-details">
-                <summary>Cómo se lee la probeta</summary>
-                <div class="details-content">
-                    <ul class="key-ideas">
-                        <li data-i18n="idea-ojos">Pon los <strong>ojos a la altura del agua</strong>. Si miras desde arriba o desde abajo, lees mal. En la lupa, la línea amarilla marca la altura de los ojos: ponla sobre la parte baja del menisco.</li>
-                        <li data-i18n="idea-menisco">El agua forma una curva, el <strong>menisco</strong>. Lee la <strong>parte de abajo</strong> de la curva.</li>
-                        <li data-i18n="idea-division">Fíjate en cuánto vale <strong>cada rayita</strong> antes de leer: en la probeta de 250 mL cada una vale 2 mL.</li>
-                        <li data-i18n="idea-cuidado">Baja la muestra <strong>con cuidado</strong> hasta el agua antes de soltarla. Si la dejas caer, el agua salpica, se sale de la probeta y la medida ya no vale.</li>
-                        <li data-i18n="idea-seca">Pesa la muestra <strong>seca</strong>, antes de meterla en el agua. Mojada pesa más.</li>
-                        <li data-i18n="idea-unidades"><strong>1 mL = 1 cm³</strong>: el volumen que sube el agua es el volumen de la muestra.</li>
-                    </ul>
-                </div>
-            </details>
-
-        </aside>
-
-        <!-- ── PANEL DE SIMULACIÓN ───────────────────────────────── -->
-        <main class="simulation-panel">
-
-            <!-- Para el teclado: aparecen al llegar con el tabulador -->
-            <div class="canvas-toolbar barra-lab" role="group" aria-label="Instrumentos">
-                <button id="btn-encender" type="button" class="canvas-btn">⏻ Encender</button>
-                <button id="btn-tarar" type="button" class="canvas-btn">⚖ Tarar</button>
-                <button id="btn-balanza" type="button" class="canvas-btn">↓ Poner en la balanza</button>
-                <button id="btn-probeta" type="button" class="canvas-btn">→ Meter en la probeta</button>
-                <button id="btn-agua" type="button" class="canvas-btn">💧 Echar agua</button>
-                <button id="btn-lupa" type="button" class="canvas-btn">🔍 Llevar la lupa al agua</button>
-            </div>
-
-            <!-- Botón de tema -->
-            <button id="theme-btn" class="theme-btn" title="Cambiar tema" aria-label="Cambiar tema" aria-expanded="false">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58
-                    c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96
-                    c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84
-                    c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33
-                    c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58
-                    C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61
-                    l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94
-                    l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54
-                    c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32
-                    c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z
-                    M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
-                </svg>
-            </button>
-            <div id="theme-panel" class="theme-panel" aria-hidden="true">
-                <p class="theme-panel-title">Tema visual</p>
-                <div class="theme-options">
-                    <button class="theme-opt active" data-theme="dark">
-                        <span class="theme-swatch dark-swatch"></span>Oscuro
-                    </button>
-                    <button class="theme-opt" data-theme="light">
-                        <span class="theme-swatch light-swatch"></span>Claro
-                    </button>
-                    <button class="theme-opt" data-theme="contrast">
-                        <span class="theme-swatch contrast-swatch"></span>Alto contraste
-                    </button>
-                </div>
-            </div>
-
-            <div id="canvas-container"></div>
-
-            <!-- En el móvil, las teclas del lienzo son muy pequeñas: aquí hacen lo mismo -->
-            <div class="botones-tactiles" role="group" aria-label="Teclas de los instrumentos">
-                <button id="tactil-on" type="button" class="canvas-btn">Balanza: ON</button>
-                <button id="tactil-tara" type="button" class="canvas-btn">Balanza: TARA</button>
-                <button id="tactil-vaciar" type="button" class="canvas-btn">Probeta: VACIAR</button>
-            </div>
-
-            <!-- Errores que obligan a empezar de nuevo -->
-            <div id="error-lab" class="error-lab" role="alertdialog" aria-modal="true" aria-labelledby="error-titulo" aria-describedby="error-texto" hidden>
-                <div class="error-caja">
-                    <div class="error-cabecera">
-                        <svg class="error-icono" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 22.5 21h-21z" fill="currentColor"/><path d="M12 9v5.5" stroke="#b3261e" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.4" fill="#b3261e"/></svg>
-                        <h2 id="error-titulo"></h2>
-                    </div>
-                    <div id="error-vineta" class="error-vineta" aria-hidden="true"></div>
-                    <p id="error-texto"></p>
-                    <button id="error-reiniciar" type="button" class="boton-panel boton-error">↺ Volver a empezar con la misma muestra</button>
-                </div>
-            </div>
-            <div id="anuncio" class="sr-only" aria-live="polite"></div>
-        </main>
-
+<!-- Errores que obligan a repetir la medida de volumen -->
+<div id="error-lab" class="error-lab" role="alertdialog" aria-modal="true" aria-labelledby="error-titulo" aria-describedby="error-texto" hidden>
+    <div class="error-caja">
+        <h2 id="error-titulo"></h2>
+        <div id="error-vineta" class="error-vineta" aria-hidden="true"></div>
+        <p id="error-texto"></p>
+        <button id="error-reiniciar" type="button" class="bot bot-lleno">Repetir la medida del volumen</button>
     </div>
-    <script src="js/muestras.js"></script>
-    <script src="js/sketch.js"></script>
+</div>
+
+<dialog id="dlg-grafica" class="dlg-grafica" aria-label="Gráfica m–V ampliada">
+    <div id="grafica-grande"></div>
+    <button type="button" class="bot" id="dlg-cerrar">Cerrar</button>
+</dialog>
+
+<div id="anuncio" class="sr-only" aria-live="polite"></div>
+
+<script src="js/muestras.js"></script>
+<script src="js/banco.js"></script>
+<script src="js/cuaderno.js"></script>
+<script src="js/practica.js"></script>
 </body>
 </html>

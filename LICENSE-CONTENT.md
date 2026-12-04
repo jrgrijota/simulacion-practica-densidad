@@ -10,4 +10,4 @@ Puedes usar, copiar, adaptar y compartir este material, también en el aula,
 siempre que cites la autoría (Juan Ramón Grijota · SimulaCiencia) y distribuyas
 tus versiones derivadas bajo la misma licencia.
 
-Las bibliotecas de terceros (por ejemplo, p5.js) mantienen sus propias licencias.
+Las bibliotecas de terceros, si las hubiera, mantienen sus propias licencias.

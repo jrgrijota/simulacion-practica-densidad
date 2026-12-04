@@ -1,82 +1,84 @@
 # Densidad de un sólido — Simulación Interactiva
 
-Práctica de laboratorio simulada para **Física y Química de la ESO**: el alumno recibe una
+Práctica de laboratorio simulada para **Física y Química de ESO y Bachillerato**: el alumno recibe una
 **muestra desconocida**, la pesa en una balanza electrónica, mide su volumen **por inmersión**
 en una probeta, calcula su densidad y busca el material en una tabla de densidades.
 
 Es la primera de la gama **Prácticas de laboratorio** de [simulaciencia.es](https://simulaciencia.es).
 
+## Estética de laboratorio real
+
+Las prácticas se distinguen de las escenas, que son lúdicas: aquí manda el rigor. Luz clara de
+laboratorio, ilustración técnica sin contornos gruesos, vista frontal, una sola escala (2 px por mm),
+letra del sistema con cifras tabulares y contraste de 7:1 o más. La pregunta central es
+**cuánto te fías de tu resultado**.
+
 ## Niveles
 
-- **Guiada (paso a paso):** ocho pasos numerados y un cuaderno de laboratorio en pantalla.
-  La simulación comprueba cada lectura y cada cálculo al apuntarlos y, al final, si el material
-  elegido en la tabla es el correcto.
-- **Libre (con guión en papel):** la simulación solo pone los instrumentos y el número de muestra.
-  El alumno sigue un guión impreso, apunta las medidas y hace los cálculos en la hoja. No hay
-  cuaderno, tabla ni corrección en pantalla: corrige el profesor con la clave de las muestras.
-  Se puede elegir la probeta (50, 100 o 250 mL) y se pueden cometer errores reales, como pesar
-  sin tarar la balanza o usar una probeta en la que la muestra no cabe.
+- **Guiada (para ensayar):** guion de prácticas con el porqué de cada paso y un cuaderno en el que
+  **el alumno escribe** cada valor. La práctica lo comprueba como un técnico de laboratorio: el valor,
+  las cifras y la unidad. Usa **muestras de práctica (P1 a P8)**, distintas de las numeradas, para que
+  ensayar no descubra el material de ninguna muestra que el profesor vaya a evaluar.
+- **Libre (para la práctica con guion en papel):** solo los instrumentos y el número de muestra
+  (de 1 a 30, con la clave en la guía docente). No hay cuaderno ni corrección. Se puede elegir la
+  probeta (50, 100 o 250 mL).
+- **Curso:** en ESO la incertidumbre aparece escrita junto a cada lectura; en Bachillerato se añade
+  la propagación (Δρ = ρ·(Δm/m + ΔV/V), con ΔV igual a una división por ser diferencia de dos lecturas).
+- **Trozos:** cada muestra tiene tres trozos del mismo material (A, B y C). Con uno se hace la
+  práctica básica; con dos o tres se completa la gráfica *m*–*V*, cuya pendiente es la densidad.
+  La tabla se exporta en CSV.
+
+## Errores con causa visible
+
+No hay ruido oculto. El resultado depende de lo que hace el alumno y de la incertidumbre del instrumento:
+
+- **Paralaje:** el ojo se arrastra a lo largo de la probeta y la vista ampliada ×5 enseña lo que ve.
+  Si no está a la altura del menisco, este se ve desplazado sobre la escala.
+- **Burbujas:** al meter la muestra quedan burbujas pegadas, que cuentan como volumen hasta que se
+  sueltan con unos golpecitos.
+- **Gota:** la muestra sale mojada de la probeta y pesa de más hasta que se seca en el papel de filtro.
+- **Derrame:** la muestra se mete con la probeta inclinada, para que resbale. Si se deja caer con la
+  probeta vertical, el agua salpica y hay que repetir la medida del volumen.
+- **Enrase:** el frasco lavador echa agua a chorro o gota a gota.
+- **Balanza:** hay que encenderla y tararla vacía, y tarda un instante en estabilizarse.
 
 ## Cómo se maneja
 
-- La probeta empieza **vacía**. Se llena arrastrando el **frasco lavador** hasta que su pico quede sobre
-  la boca: mientras está ahí, echa agua. «Vaciar la probeta» la deja vacía otra vez.
-- La **muestra** se arrastra con el ratón o con el dedo hasta el plato de la balanza o dentro de la
-  probeta. A la probeta hay que **bajarla con la mano hasta el agua** antes de soltarla: si se suelta
-  desde arriba, cae, el agua salpica y se sale, y hay que empezar de nuevo con la misma muestra.
-  Si se suelta en otro sitio, vuelve a la bandeja con un aviso: en el laboratorio las muestras solo
-  se dejan en su sitio.
-- Si se pesa la muestra **mojada**, después de sacarla de la probeta, la balanza marca de más
-  (el agua pegada) y hay que empezar de nuevo.
-- La **lupa** también se arrastra y amplía lo que tiene debajo. Su línea amarilla marca la altura de
-  los ojos: se pone sobre la parte baja del menisco para leer.
-- Los botones **ON** y **TARA** se pulsan sobre la propia balanza, y **VACIAR**, en el pie de la probeta.
-- En la bandeja la muestra descansa tumbada; al cogerla se pone vertical.
-- **Con el teclado:** el tabulador lleva a unos botones que solo aparecen al recibir el foco
-  (encender, tarar, poner en la balanza, meter en la probeta con cuidado, echar agua y llevar la
-  lupa al agua), y con el
-  lienzo enfocado las flechas mueven la lupa. «Describir la escala» dice entre qué rayas está el agua.
-
-## Criterio didáctico
-
-- La simulación **nunca muestra el volumen**: hay que leerlo en la escala de la probeta, con una
-  lupa que amplía el menisco. La masa sí se lee en la pantalla de la balanza, como en el laboratorio.
-- Hay 30 muestras numeradas (una por alumno) y cada número es siempre del mismo material, para que el profesor pueda
-  repartirlas por número. Al abrir la simulación sale una al azar. Lo fijo de cada muestra es su
-  material (su densidad): la masa y el volumen salen al azar cada vez que se empieza, en los dos
-  niveles (la masa es ρ·V). Así cada alumno tiene sus propios números y, repitiendo con la misma
-  muestra, se ve que la masa cambia y la densidad no. La clave da el material y su densidad. Todas se hunden en agua. La forma es irregular para que la inmersión tenga sentido, y el
-  aspecto no delata el material: todas están pintadas del mismo color mate (ciruela, que no es el de ningún material de la tabla).
-- Las muestras se dibujan **a escala**: su tamaño corresponde al agua que desplazan. Por eso son
-  alargadas, como las que caben en una probeta real. Solo las más estrechas (5, 6, 12 y 15) caben en
-  la de 50 mL.
-- En el nivel guiado solo se da por buena la **raya más cercana** al agua. La tabla de densidades y las
-  muestras están elegidas para que, con esas lecturas, la densidad calculada lleve siempre al material
-  correcto, sea cual sea el tamaño que salga (hierro y cobre, de 17,5 a 25 cm³; el resto, desde
-  11 cm³). En el nivel libre, con otras probetas, no tiene por qué ser así.
+- La muestra, el frasco lavador y el ojo se arrastran con el ratón o con el dedo. Un toque en el
+  frasco echa un chorro o una gota. ON y TARA se pulsan en la balanza.
+- **Con el teclado:** el tabulador recorre teclas, ojo, frasco, trozos y botones. En un trozo, las
+  flechas izquierda y derecha lo llevan a la bandeja, a la balanza o a la probeta. En el ojo, las
+  flechas arriba y abajo lo mueven e Intro describe la escala. En el frasco, Intro echa agua.
+- En el móvil el banco se ve por partes (balanza o probeta) y el guion y el cuaderno van en pestañas.
+- El menú del engranaje tiene los temas (claro, oscuro y alto contraste), «Describir la escala» y
+  «Copiar enlace para clase».
 
 ## Uso
 
-Abre `index.html` en un navegador. No necesita instalación ni conexión: incluye [p5.js](https://p5js.org/)
-en `js/vendor/`. Incluye temas oscuro, claro y alto contraste (botón del engranaje).
+Abre `index.html` en un navegador. No necesita instalación, conexión ni bibliotecas: el banco es SVG.
 
 Parámetros de la dirección, para repartir la práctica:
 
 | Parámetro | Efecto |
 |---|---|
-| `?nivel=libre` | Abre el nivel libre |
-| `?muestra=7` | Empieza con la muestra 7 (de 1 a 30); sin él, sale una al azar |
-| `?probeta=250` | En el nivel libre, empieza con la probeta de 250 mL (50, 100 o 250) |
+| `?nivel=libre` | Abre el nivel libre (sin él, el guiado) |
+| `?muestra=7` | En el nivel libre, la muestra 7 (de 1 a 30). En el guiado, `P1` a `P8`. Sin él, sale una al azar |
+| `?curso=bach` | Bachillerato (sin él, ESO) |
+| `?probeta=250` | En el nivel libre, la probeta de 250 mL (50, 100 o 250) |
+| `?trozos=1` | Número de trozos disponibles (de 1 a 3; por defecto, 3) |
+| `?fijo=1` | Enlace del docente: fija el nivel, el curso y la muestra y oculta sus selectores |
+| `?tema=oscuro` | Tema (`claro`, `oscuro` o `contraste`) |
 
-La interfaz está en español, inglés, catalán, euskera y gallego: `?lang=en`, `?lang=ca`, `?lang=eu` o `?lang=gl` (diccionarios en `js/i18n-*.js`).
+La interfaz está preparada para español, inglés, catalán, euskera y gallego (`?lang=en`, `?lang=ca`, `?lang=eu` o `?lang=gl`; diccionarios en `js/i18n-*.js`). Los textos nuevos de esta versión están todavía solo en español.
 
 ## Estructura
 
 | Archivo | Contenido |
 |---|---|
-| `index.html` | Panel de controles de los dos niveles |
-| `css/style.css` | Estilos y temas (mismo sistema visual que el resto de simulaciones) |
-| `css/practica.css` | Estilos propios: pasos, cuaderno, tabla de densidades y botones de los instrumentos |
-| `js/muestras.js` | Tabla de densidades, las 30 muestras y las probetas |
-| `js/sketch.js` | Mesa de laboratorio, balanza, probeta, lupa, pasos y comprobaciones |
+| `index.html` | Cabecera, banco, guion y cuaderno |
+| `css/laboratorio.css` | Estilos y temas de las prácticas de laboratorio |
+| `js/muestras.js` | Tabla de densidades, las 30 muestras, las de práctica, los trozos y las probetas |
+| `js/banco.js` | Dibujo del banco en SVG: balanza, probeta, vista ampliada, frasco y muestras |
+| `js/cuaderno.js` | Guion, cuaderno que comprueba lo que escribe el alumno, gráfica y CSV |
+| `js/practica.js` | Estado, manejo de los instrumentos, teclado, tamaño y arranque |
 | `js/i18n.js`, `js/i18n-en.js`, `js/i18n-ca.js`, `js/i18n-eu.js`, `js/i18n-gl.js` | Idioma de la interfaz |
