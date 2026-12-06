@@ -289,3 +289,10 @@ body.movil .escenario { transition: transform .35s ease; }
 /* Enlace del docente: nivel, curso y muestra fijados */
 body.fijo .cabecera .carril, body.fijo #btn-azar { display: none; }
 body.fijo #select-muestra { background-image: none; padding-right: 12px; opacity: 1; }
+
+/* Sello: enlace a simulaciencia.es y, tras una rayita, iconos de Instagram y Bluesky */
+.sello { padding-right: 4px; gap: 2px; }
+.sello-web { display: flex; align-items: center; gap: 7px; padding-right: 5px; color: inherit; text-decoration: none; }
+.sello-sep { flex: none; width: 1px; height: 16px; background: var(--linea); margin-right: 2px; }
+.sello-red { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; color: inherit; text-decoration: none; }
+.sello-red:hover, .sello-red:focus-visible { color: var(--toque); }
