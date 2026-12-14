@@ -845,7 +845,7 @@ function prepararControles() {
         else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
     });
     const sello = document.getElementById('sello');
-    if (['en', 'ca', 'eu', 'gl'].includes(i18n.lang)) sello.href = 'https://simulaciencia.es/' + i18n.lang + '/';
+    if (['en', 'ca', 'eu', 'gl', 'va'].includes(i18n.lang)) sello.href = 'https://simulaciencia.es/' + i18n.lang + '/';
 
     // pestañas del móvil
     const pest = p => {
