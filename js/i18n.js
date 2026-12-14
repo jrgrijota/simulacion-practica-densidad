@@ -1,6 +1,6 @@
 // Idioma de la interfaz. Español por defecto; con ?lang=en se muestra en inglés,
-// con ?lang=ca en catalán, con ?lang=eu en euskera y con ?lang=gl en gallego y con ?lang=va en valenciano (es lo que cargan
-// simulaciencia.es/en/, /ca/, /eu/, /gl/ y /va/). Las traducciones están en js/i18n-en.js,
+// con ?lang=ca en catalán, con ?lang=eu en euskera y con ?lang=gl en gallego con ?lang=va en valenciano y con ?lang=pt en portugués de Brasil (es lo que cargan
+// simulaciencia.es/en/, /ca/, /eu/, /gl/, /va/ y /pt/). Las traducciones están en js/i18n-en.js,
 // js/i18n-ca.js, js/i18n-eu.js y js/i18n-gl.js, diccionarios «texto en español» → «texto traducido».
 //
 //  · El HTML no se toca: al cargar, los textos (y los atributos title, placeholder,
@@ -8,13 +8,13 @@
 //    Un elemento con data-i18n="clave" recibe como innerHTML la traducción de
 //    «clave» (para frases con <b>, <sub>… dentro).
 //  · En JS, i18n.t('Texto con {n} valores', { n: 3 }) devuelve el texto en el
-//    idioma activo, i18n.num(1.5, 2) escribe el número con coma (es, ca, eu, gl, va) o punto (en)
-//    e i18n.lang dice el idioma ('es', 'en', 'ca', 'eu', 'gl' o 'va'). Si hay HTML nuevo con textos fijos,
+//    idioma activo, i18n.num(1.5, 2) escribe el número con coma (es, ca, eu, gl, va, pt) o punto (en)
+//    e i18n.lang dice el idioma ('es', 'en', 'ca', 'eu', 'gl', 'va' o 'pt'). Si hay HTML nuevo con textos fijos,
 //    i18n.translateTree(elemento) lo traduce igual que al cargar.
 //  · Si falta una traducción, se queda en español.
 (function () {
   var param = new URLSearchParams(location.search).get('lang');
-  var DICTS = { en: window.I18N_EN, ca: window.I18N_CA, eu: window.I18N_EU, gl: window.I18N_GL, va: window.I18N_VA };
+  var DICTS = { en: window.I18N_EN, ca: window.I18N_CA, eu: window.I18N_EU, gl: window.I18N_GL, va: window.I18N_VA, pt: window.I18N_PT };
   var lang = Object.prototype.hasOwnProperty.call(DICTS, param) ? param : 'es';
   var dict = DICTS[lang] || {};
 
@@ -60,7 +60,7 @@
   window.i18n = { lang: lang, t: t, num: num, translateTree: translateTree };
 
   if (lang === 'es') return;
-  document.documentElement.lang = lang === 'va' ? 'ca-ES-valencia' : lang;
+  document.documentElement.lang = lang === 'va' ? 'ca-ES-valencia' : lang === 'pt' ? 'pt-BR' : lang;
   if (Object.prototype.hasOwnProperty.call(dict, document.title)) document.title = dict[document.title];
   function run() { translateTree(document.body); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
