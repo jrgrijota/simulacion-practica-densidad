@@ -105,8 +105,8 @@ h1 { margin: 0; font-size: 21px; font-weight: 650; letter-spacing: -.2px; color:
 .banco { border-radius: 12px; overflow: hidden; position: relative; box-shadow: 0 0 0 1px var(--linea); background: #e5ebef; }
 .escenario { position: absolute; left: 0; top: 0; width: 946px; height: 692px; transform-origin: 0 0; }
 #lienzo svg { display: block; user-select: none; -webkit-user-select: none; }
-#lienzo .coger { cursor: grab; touch-action: none; }
-#lienzo .coger.cogido { cursor: grabbing; }
+#lienzo .coger { cursor: pointer; touch-action: none; }
+#lienzo .coger.cogido { cursor: pointer; }
 #lienzo .tecla { cursor: pointer; }
 #lienzo .tecla.pulsada .cara { transform: translateY(2px); }
 #lienzo [tabindex] { outline: none; }
