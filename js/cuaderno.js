@@ -362,7 +362,7 @@ function exportarCSV() {
     const filas = [[i18n.t('Muestra'), i18n.t('Curso'), i18n.t('Nivel'), i18n.t('Trozo'), 'm (g)', 'V0 (mL)', 'V1 (mL)', 'V (cm3)', i18n.t('densidad') + ' (g/cm3)', i18n.t('Material')]];
     CU.hojas.forEach((h, i) => {
         const v = k => { if (!h.ok[k]) return ''; const m = String(h.txt[k]).match(/-?\d+(?:[.,]\d+)?/); return m ? m[0] : ''; };
-        filas.push([E.def.n, E.curso === 'bach' ? i18n.t('Bachillerato') : 'ESO', i18n.t('Guiada'), E.trozos[i] ? E.trozos[i].id : '', v('m'), v('v0'), v('v1'), v('v'), v('rho'), CU.materialOk ? i18n.t(E.def.mat.nombre) : '']);
+        filas.push([E.def.n, E.curso === 'bach' ? i18n.t('Bachillerato') : i18n.t('ESO'), i18n.t('Guiada'), E.trozos[i] ? E.trozos[i].id : '', v('m'), v('v0'), v('v1'), v('v'), v('rho'), CU.materialOk ? i18n.t(E.def.mat.nombre) : '']);
     });
     const texto = '﻿' + filas.map(f => f.map(c => `"${String(c).replace(/"/g, '""')}"`).join(sep)).join('\r\n');
     const a = document.createElement('a');
