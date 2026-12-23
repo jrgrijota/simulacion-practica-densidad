@@ -865,10 +865,25 @@ function ajustar() {
     const raiz = document.documentElement;
     const vw = Math.min(window.innerWidth, raiz.clientWidth || window.innerWidth), vh = Math.min(window.innerHeight, raiz.clientHeight || window.innerHeight), b = document.body;
     const app = document.getElementById('app'), banco = document.getElementById('banco'), esc = document.getElementById('escenario');
-    const modo = vw < 700 ? 'movil' : vw < 1000 ? 'apilado' : 'escritorio';
+    // Móvil girado (apaisado y con poco alto): el banco entero a la izquierda, a todo el alto,
+    // y el guion y el cuaderno a la derecha con su propio desplazamiento
+    const apaisado = vw >= 700 && vh <= 560 && vw > vh;
+    const modo = apaisado ? 'apaisado' : vw < 700 ? 'movil' : vw < 1000 ? 'apilado' : 'escritorio';
     b.classList.toggle('escritorio', modo === 'escritorio');
-    b.classList.toggle('apilado', modo !== 'escritorio');
+    b.classList.toggle('apilado', modo === 'apilado' || modo === 'movil');
+    b.classList.toggle('apaisado', modo === 'apaisado');
+    banco.style.width = '';
     b.classList.toggle('movil', modo === 'movil');
+    if (modo === 'apaisado') {
+        app.style.height = ''; app.style.transform = '';
+        const cab = app.querySelector('.cabecera');
+        const ew = esc.offsetWidth || 946, eh = esc.offsetHeight || 692;
+        const s = Math.max(0.2, Math.min((vh - (cab ? cab.offsetHeight : 44) - 14) / eh, vw * 0.62 / ew));
+        esc.style.transform = `scale(${s})`;
+        banco.style.width = (ew * s) + 'px';
+        banco.style.height = (eh * s) + 'px';
+        return;
+    }
     if (modo === 'escritorio') {
         const s = Math.min(vw / 1366, vh / 768);
         app.style.height = (vh / s) + 'px';
