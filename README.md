@@ -76,9 +76,20 @@ La interfaz está preparada para español, inglés, catalán, euskera y gallego 
 | Archivo | Contenido |
 |---|---|
 | `index.html` | Cabecera, banco, guion y cuaderno |
-| `css/laboratorio.css` | Estilos y temas de las prácticas de laboratorio |
+| (almacén) `laboratorio/laboratorio.css` | Estilos y temas de las prácticas de laboratorio (ver «Piezas comunes») |
 | `js/muestras.js` | Tabla de densidades, las 30 muestras, las de práctica, los trozos y las probetas |
 | `js/banco.js` | Dibujo del banco en SVG: balanza, probeta, vista ampliada, frasco y muestras |
 | `js/cuaderno.js` | Guion, cuaderno que comprueba lo que escribe el alumno, gráfica y CSV |
 | `js/practica.js` | Estado, manejo de los instrumentos, teclado, tamaño y arranque |
-| `js/i18n.js`, `js/i18n-en.js`, `js/i18n-ca.js`, `js/i18n-eu.js`, `js/i18n-gl.js` | Idioma de la interfaz |
+| (almacén) `i18n.js`, `js/i18n-en.js`, `js/i18n-ca.js`, `js/i18n-eu.js`, `js/i18n-gl.js` | Idioma de la interfaz |
+
+## Piezas comunes (almacén)
+
+Estas piezas no tienen copia en este repo: se cargan del almacén común [simulacion-comun](https://github.com/jrgrijota/simulacion-comun), así un arreglo se hace una sola vez para todas las prácticas.
+
+- `laboratorio/laboratorio.css`: hoja común de las prácticas. Después va `css/practica.css` (los añadidos de esta práctica) y, la última, `laboratorio/laboratorio-horizontal.css` (móvil girado).
+- `laboratorio/kit.js`: material común dibujado en SVG (degradados, lupa, manómetros, jeringa, llaves, placa, termómetro, gráfica…), cuando la práctica lo usa.
+- `laboratorio/material/*.js`: piezas de la biblioteca de material de laboratorio, cuando la práctica las usa.
+- `i18n.js` (motor de idiomas) y `estadisticas.js`.
+
+Todas en `https://simulaciencia.es/simulacion-comun/v1/`.
